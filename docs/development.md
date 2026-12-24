@@ -37,13 +37,3 @@ symbol; one declaration per `const` / `let`, braces on every body, one
 statement per line, blank lines around blocks and before `return`, lists
 one item per line past 80 columns; tabs, spaces inside brackets, double
 quotes, no trailing commas.
-
-## Releasing
-
-1. Bump `version` in `package.json` and add a section to `CHANGELOG.md`.
-2. Publish a GitHub release tagged `v<version>` (for example `v0.1.0`).
-3. The **Publish** workflow checks that the tag matches `package.json`,
-   runs `pnpm check` and publishes to npm with provenance (pre-releases go
-   to the `next` tag). It needs an `NPM_TOKEN` repository secret.
-
-This package depends on `@gottheflag/etch`, so publish etch first.
