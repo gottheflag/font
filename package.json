@@ -1,0 +1,98 @@
+{
+	"name": "@gottheflag/font",
+	"version": "0.1.0",
+	"description": "Build icon fonts (TTF, WOFF, WOFF2) with CSS, HTML preview and JSON manifest from SVG files, and read any font's glyphs as SVG.",
+	"keywords": [
+		"svg",
+		"font",
+		"icon-font",
+		"ttf",
+		"woff",
+		"woff2",
+		"truetype",
+		"opentype",
+		"cff",
+		"font-parser"
+	],
+	"license": "Apache-2.0",
+	"author": {
+		"name": "GTF",
+		"email": "dev@gottheflag.sa",
+		"url": "https://gottheflag.sa"
+	},
+	"homepage": "https://github.com/gottheflag/font#readme",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/gottheflag/font"
+	},
+	"bugs": {
+		"url": "https://github.com/gottheflag/font/issues"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		},
+		"./core": {
+			"types": "./dist/core.d.ts",
+			"import": "./dist/core.js",
+			"require": "./dist/core.cjs"
+		},
+		"./assets": {
+			"types": "./dist/assets.d.ts",
+			"import": "./dist/assets.js",
+			"require": "./dist/assets.cjs"
+		},
+		"./formats": {
+			"types": "./dist/formats.d.ts",
+			"import": "./dist/formats.js",
+			"require": "./dist/formats.cjs"
+		},
+		"./sources": {
+			"types": "./dist/sources.d.ts",
+			"import": "./dist/sources.js",
+			"require": "./dist/sources.cjs"
+		},
+		"./reader": {
+			"types": "./dist/reader.d.ts",
+			"import": "./dist/reader.js",
+			"require": "./dist/reader.cjs"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"build": "tsup",
+		"dev": "tsup --watch",
+		"typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+		"test": "tsx --test tests/*.test.ts",
+		"check": "pnpm typecheck && pnpm test && pnpm build",
+		"prepack": "pnpm build"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"packageManager": "pnpm@11.25.0",
+	"publishConfig": {
+		"access": "public"
+	},
+	"dependencies": {
+		"@gottheflag/etch": "^0.1.0"
+	},
+	"devDependencies": {
+		"@types/node": "^22",
+		"tsup": "^8.5.1",
+		"tsx": "^4.21.0",
+		"typescript": "^5.9.3"
+	}
+}
